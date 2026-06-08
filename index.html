@@ -1,0 +1,1476 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Sinnesfreuden Schweiz – Chogan & OlfaZeta Parfums</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #c9a96e;
+            --gold-light: #e8d5a3;
+            --dark: #1a1a1a;
+            --darker: #0f0f0f;
+            --card: #242424;
+            --text: #f0f0f0;
+            --text-muted: #888;
+            --success: #25D366;
+            --danger: #e74c3c;
+            --stock: #2ecc71;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(180deg, var(--darker) 0%, var(--dark) 100%);
+            color: var(--text);
+            min-height: 100vh;
+            padding-bottom: 100px;
+        }
+
+        .header {
+            text-align: center;
+            padding: 25px 15px 15px;
+            background: linear-gradient(180deg, rgba(201,169,110,0.1) 0%, transparent 100%);
+        }
+
+        .logo {
+            width: 70px; height: 70px;
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            border-radius: 50%;
+            margin: 0 auto 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            box-shadow: 0 4px 20px rgba(201,169,110,0.3);
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+            letter-spacing: 1px;
+        }
+
+        .subtitle {
+            color: var(--gold);
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .dealer {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+
+        .contact-header {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 6px;
+        }
+
+        .filter-bar {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            padding: 12px 15px;
+            flex-wrap: wrap;
+            position: sticky;
+            top: 0;
+            background: rgba(15,15,15,0.95);
+            backdrop-filter: blur(10px);
+            z-index: 100;
+            border-bottom: 1px solid rgba(201,169,110,0.2);
+        }
+
+        .filter-btn {
+            padding: 7px 14px;
+            border: 1px solid rgba(201,169,110,0.3);
+            background: transparent;
+            color: var(--text-muted);
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.78rem;
+            transition: all 0.3s;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--gold);
+            color: var(--dark);
+            border-color: var(--gold);
+            font-weight: 600;
+        }
+
+        .search-box {
+            padding: 8px 15px 15px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 12px 18px;
+            border: 1px solid rgba(201,169,110,0.3);
+            border-radius: 25px;
+            background: var(--card);
+            color: var(--text);
+            font-size: 0.95rem;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .search-input:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 15px rgba(201,169,110,0.2);
+        }
+
+        .search-input::placeholder { color: var(--text-muted); }
+
+        .action-bar {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            padding: 0 15px 15px;
+            flex-wrap: wrap;
+        }
+
+        .action-btn {
+            padding: 8px 16px;
+            border: 1px solid var(--gold);
+            background: transparent;
+            color: var(--gold);
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .action-btn:hover {
+            background: var(--gold);
+            color: var(--dark);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .perfume-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        @media (max-width: 900px) {
+            .perfume-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+        }
+
+        @media (max-width: 480px) {
+            .perfume-grid { grid-template-columns: 1fr; }
+        }
+
+        .perfume-card {
+            background: var(--card);
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .perfume-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+            border-color: rgba(201,169,110,0.3);
+        }
+
+        .perfume-card.in-stock {
+            border-color: rgba(46, 204, 113, 0.3);
+        }
+
+        .perfume-card.in-stock:hover {
+            border-color: rgba(46, 204, 113, 0.6);
+            box-shadow: 0 8px 25px rgba(46, 204, 113, 0.15);
+        }
+
+        .card-header {
+            padding: 12px 12px 8px;
+            position: relative;
+        }
+
+        .card-number {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            background: var(--gold);
+            color: var(--dark);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.75rem;
+            z-index: 2;
+        }
+
+        .stock-badge {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background: var(--stock);
+            color: white;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            z-index: 2;
+            box-shadow: 0 2px 8px rgba(46,204,113,0.3);
+        }
+
+        .card-image {
+            width: 100%;
+            height: 150px;
+            background: linear-gradient(135deg, #2a2a2a 0%, #1a1a1a 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-image::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(201,169,110,0.1) 0%, transparent 70%);
+        }
+
+        .card-body {
+            padding: 12px;
+        }
+
+        .card-gender {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--gold);
+            margin-bottom: 4px;
+            font-weight: 600;
+        }
+
+        .card-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+            line-height: 1.2;
+        }
+
+        .card-notes {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+            font-style: italic;
+        }
+
+        .price-tag {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--gold);
+            margin-bottom: 10px;
+        }
+
+        .size-select {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid rgba(201,169,110,0.3);
+            border-radius: 8px;
+            background: var(--dark);
+            color: var(--text);
+            font-size: 0.8rem;
+            margin-bottom: 8px;
+            outline: none;
+        }
+
+        .size-select:focus { border-color: var(--gold); }
+
+        .add-cart-btn {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 10px;
+            background: var(--gold);
+            color: var(--dark);
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .add-cart-btn:hover {
+            background: var(--gold-light);
+            transform: scale(1.02);
+        }
+
+        .add-cart-btn.added {
+            background: var(--success);
+            color: white;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            margin: 25px 0 15px;
+            padding-left: 12px;
+            border-left: 3px solid var(--gold);
+        }
+
+        .cart-float {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            background: var(--gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(201,169,110,0.4);
+            z-index: 1000;
+            transition: all 0.3s;
+            border: none;
+            font-size: 1.5rem;
+        }
+
+        .cart-float:hover { transform: scale(1.1); }
+
+        .cart-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--danger);
+            color: white;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 2000;
+            justify-content: center;
+            align-items: flex-end;
+        }
+
+        .modal-overlay.show { display: flex; }
+
+        .modal-content {
+            background: var(--card);
+            width: 100%;
+            max-width: 500px;
+            max-height: 85vh;
+            border-radius: 20px 20px 0 0;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            animation: slideUp 0.3s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(100%); }
+            to { transform: translateY(0); }
+        }
+
+        .modal-header {
+            padding: 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: all 0.3s;
+        }
+
+        .modal-close:hover {
+            background: rgba(255,255,255,0.1);
+            color: var(--text);
+        }
+
+        .modal-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 15px;
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 12px;
+            margin-bottom: 10px;
+        }
+
+        .cart-item-info { flex: 1; }
+
+        .cart-item-name {
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 2px;
+        }
+
+        .cart-item-details {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .cart-item-price {
+            font-weight: 700;
+            color: var(--gold);
+            font-size: 0.9rem;
+        }
+
+        .cart-item-remove {
+            background: none;
+            border: none;
+            color: var(--danger);
+            cursor: pointer;
+            font-size: 1.2rem;
+            padding: 4px;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: all 0.3s;
+        }
+
+        .cart-item-remove:hover { background: rgba(231,76,60,0.1); }
+
+        .cart-empty {
+            text-align: center;
+            padding: 40px;
+            color: var(--text-muted);
+        }
+
+        .cart-empty-icon {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+
+        .modal-footer {
+            padding: 15px 20px 25px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .cart-total span:last-child { color: var(--gold); }
+
+        /* Lieferadresse */
+        .delivery-box {
+            margin-bottom: 15px;
+            padding: 12px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 10px;
+            border: 1px solid rgba(201,169,110,0.2);
+        }
+
+        .delivery-box-title {
+            font-size: 0.8rem;
+            color: var(--gold);
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .delivery-input {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 6px;
+            border: 1px solid rgba(201,169,110,0.3);
+            border-radius: 6px;
+            background: var(--dark);
+            color: var(--text);
+            font-size: 0.8rem;
+            outline: none;
+        }
+
+        .delivery-input:focus { border-color: var(--gold); }
+
+        .delivery-row {
+            display: flex;
+            gap: 6px;
+        }
+
+        .delivery-row .delivery-input { margin-bottom: 0; }
+
+        /* Kontaktkarten */
+        .contact-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .contact-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 12px;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.3s;
+        }
+
+        .contact-card:hover {
+            border-color: rgba(201,169,110,0.3);
+            background: rgba(255,255,255,0.05);
+        }
+
+        .contact-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+        }
+
+        .contact-icon.whatsapp { background: rgba(37,211,102,0.15); }
+        .contact-icon.email { background: rgba(201,169,110,0.15); }
+
+        .contact-info { flex: 1; }
+
+        .contact-label {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 2px;
+        }
+
+        .contact-value {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .contact-copy {
+            padding: 8px 14px;
+            border: 1px solid var(--gold);
+            background: transparent;
+            color: var(--gold);
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.75rem;
+            font-weight: 600;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+
+        .contact-copy:hover {
+            background: var(--gold);
+            color: var(--dark);
+        }
+
+        .contact-copy.copied {
+            background: var(--success);
+            color: white;
+            border-color: var(--success);
+        }
+
+        .order-instruction {
+            text-align: center;
+            padding: 12px;
+            background: rgba(201,169,110,0.08);
+            border-radius: 10px;
+            margin-bottom: 15px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        .order-instruction strong {
+            color: var(--gold);
+            display: block;
+            margin-bottom: 4px;
+            font-size: 0.85rem;
+        }
+
+        .copy-all-btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            background: var(--gold);
+            color: var(--dark);
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 10px;
+        }
+
+        .copy-all-btn:hover {
+            background: var(--gold-light);
+            transform: scale(1.02);
+        }
+
+        .copy-all-btn.copied {
+            background: var(--success);
+            color: white;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 40px;
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            display: none;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 30px 15px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            margin-top: 30px;
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+        }
+
+        .footer-address {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            margin-bottom: 12px;
+            line-height: 1.5;
+        }
+
+        .footer-contact {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+
+        .footer-contact span {
+            color: var(--gold);
+            font-size: 0.85rem;
+        }
+
+        .footer-note {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            max-width: 500px;
+            margin: 0 auto;
+            line-height: 1.4;
+        }
+
+        .stock-filter-bar {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            padding: 0 15px 15px;
+        }
+
+        .stock-filter-btn {
+            padding: 6px 14px;
+            border: 1px solid rgba(46, 204, 113, 0.4);
+            background: transparent;
+            color: var(--stock);
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.78rem;
+            transition: all 0.3s;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .stock-filter-btn:hover, .stock-filter-btn.active {
+            background: rgba(46, 204, 113, 0.15);
+            border-color: var(--stock);
+        }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--darker); }
+        ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div class="logo">&#10022;</div>
+        <h1>Sinnesfreuden Schweiz</h1>
+        <div class="subtitle">Chogan & OlfaZeta Parfums</div>
+        <div class="dealer">Unabhängige Produkteberatung – Max Pfister</div>
+        <div class="contact-header">
+            &#128205; Im Feld 21, 8424 Embrach
+        </div>
+    </div>
+
+    <div class="filter-bar">
+        <button class="filter-btn active" onclick="filterCategory('all')">Alle</button>
+        <button class="filter-btn" onclick="filterCategory('damen')">Damen</button>
+        <button class="filter-btn" onclick="filterCategory('herren')">Herren</button>
+        <button class="filter-btn" onclick="filterCategory('unisex')">Unisex</button>
+        <button class="filter-btn" onclick="filterCategory('luxury')">Luxury</button>
+        <button class="filter-btn" onclick="filterCategory('event')">Event</button>
+        <button class="filter-btn" onclick="filterCategory('mytologik')">MYTOLOGIK</button>
+    </div>
+
+    <div class="stock-filter-bar">
+        <button class="stock-filter-btn" id="stockFilterBtn" onclick="toggleStockFilter()">&#128308; Nur Lagerware</button>
+    </div>
+
+    <div class="search-box">
+        <input type="text" class="search-input" id="searchInput" placeholder="&#128269; Suche nach Name, Nummer oder Duftrichtung..." onkeyup="searchPerfumes()">
+    </div>
+
+    <div class="action-bar">
+        <button class="action-btn" onclick="openPrintModal()">&#128424; Gesamtliste</button>
+    </div>
+
+    <div class="container">
+        <div class="no-results" id="noResults">Keine Düfte gefunden &#10024;</div>
+
+        <div id="damenSection">
+            <h2 class="section-title">Damen Parfums</h2>
+            <div class="perfume-grid" id="damenGrid"></div>
+        </div>
+
+        <div id="herrenSection">
+            <h2 class="section-title">Herren Parfums</h2>
+            <div class="perfume-grid" id="herrenGrid"></div>
+        </div>
+
+        <div id="unisexSection">
+            <h2 class="section-title">Unisex Parfums</h2>
+            <div class="perfume-grid" id="unisexGrid"></div>
+        </div>
+
+        <div id="luxurySection">
+            <h2 class="section-title">Luxury Collection</h2>
+            <div class="perfume-grid" id="luxuryGrid"></div>
+        </div>
+
+        <div id="eventSection">
+            <h2 class="section-title">Event Perfume – 50ml CHF 60</h2>
+            <div class="perfume-grid" id="eventGrid"></div>
+        </div>
+
+        <div id="mytologikSection">
+            <h2 class="section-title">MYTOLOGIK – 100ml CHF 299</h2>
+            <div class="perfume-grid" id="mytologikGrid"></div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <div class="footer-logo">Sinnesfreuden Schweiz</div>
+        <div class="footer-address">
+            Max Pfister<br>
+            Im Feld 21, 8424 Embrach
+        </div>
+        <div class="footer-contact">
+            <span>&#128241; +41 76 336 87 51</span>
+            <span>&#9993; selleriesal@gmail.com</span>
+        </div>
+        <div class="footer-note">
+            Zahlung per Twint oder Banküberweisung – Nach Bestellung wird kontaktiert.<br>
+            Lagerware: 3–4 Tage | Vorbestellungen: ca. 15 Arbeitstage
+        </div>
+    </div>
+
+    <button class="cart-float" onclick="openCartModal()">
+        &#128722;
+        <span class="cart-count" id="cartCount" style="display:none">0</span>
+    </button>
+
+    <!-- Cart Modal -->
+    <div class="modal-overlay" id="cartModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>&#128722; Warenkorb</h2>
+                <button class="modal-close" onclick="closeCartModal()">&#10005;</button>
+            </div>
+            <div class="modal-body" id="cartBody">
+                <div class="cart-empty">
+                    <div class="cart-empty-icon">&#128717;</div>
+                    <p>Dein Warenkorb ist leer</p>
+                </div>
+            </div>
+            <div class="modal-footer" id="cartFooter" style="display:none">
+                <div class="cart-total">
+                    <span>Gesamtsumme:</span>
+                    <span id="cartTotal">CHF 0.00</span>
+                </div>
+
+                <!-- Lieferadresse -->
+                <div class="delivery-box">
+                    <div class="delivery-box-title">&#128205; Lieferadresse</div>
+                    <input type="text" class="delivery-input" id="deliveryName" placeholder="Name & Vorname">
+                    <input type="text" class="delivery-input" id="deliveryStreet" placeholder="Strasse & Hausnummer">
+                    <div class="delivery-row">
+                        <input type="text" class="delivery-input" id="deliveryZip" placeholder="PLZ" style="width:30%">
+                        <input type="text" class="delivery-input" id="deliveryCity" placeholder="Ort" style="flex:1">
+                    </div>
+                </div>
+
+                <!-- Anleitung -->
+                <div class="order-instruction">
+                    <strong>&#128161; So bestellst du:</strong>
+                    Kopiere deine Bestellung und sende sie per WhatsApp oder E-Mail an Max.
+                </div>
+
+                <!-- Kontaktkarten -->
+                <div class="contact-cards">
+                    <div class="contact-card">
+                        <div class="contact-icon whatsapp">&#128172;</div>
+                        <div class="contact-info">
+                            <div class="contact-label">WhatsApp</div>
+                            <div class="contact-value">+41 76 336 87 51</div>
+                        </div>
+                        <button class="contact-copy" onclick="copyContact(this, '+41 76 336 87 51')">Kopieren</button>
+                    </div>
+                    <div class="contact-card">
+                        <div class="contact-icon email">&#9993;</div>
+                        <div class="contact-info">
+                            <div class="contact-label">E-Mail</div>
+                            <div class="contact-value">selleriesal@gmail.com</div>
+                        </div>
+                        <button class="contact-copy" onclick="copyContact(this, 'selleriesal@gmail.com')">Kopieren</button>
+                    </div>
+                </div>
+
+                <!-- Bestellung kopieren -->
+                <button class="copy-all-btn" id="copyAllBtn" onclick="copyFullOrder()">
+                    &#128203; Komplette Bestellung kopieren
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Print Modal -->
+    <div class="modal-overlay print-modal" id="printModal">
+        <div class="modal-content" style="max-width:700px; border-radius:20px; max-height:90vh">
+            <div class="modal-header">
+                <h2>&#128424; Gesamtliste</h2>
+                <button class="modal-close" onclick="closePrintModal()">&#10005;</button>
+            </div>
+            <div class="modal-body" style="overflow-y:auto; background:white">
+                <div id="printContent" style="padding:20px; color:#1a1a1a"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+
+        const perfumes = [
+            {num: "006", gender: "Damen", name: "Addiction", notes: "orientalisch", prices: {"30ml": 18, "70ml": 35}, cat: "damen"},
+            {num: "007", gender: "Damen", name: "Pure Gold", notes: "blumig", prices: {"30ml": 18, "70ml": 35}, cat: "damen"},
+            {num: "010", gender: "Damen", name: "Stranger", notes: "süß", prices: {"30ml": 18, "70ml": 35}, cat: "damen"},
+            {num: "011", gender: "Damen", name: "Aqua Soul", notes: "frisch", prices: {"30ml": 18, "70ml": 35}, cat: "damen"},
+            {num: "014", gender: "Damen", name: "Statement", notes: "elegant", prices: {"30ml": 18, "70ml": 35}, cat: "damen"},
+            {num: "019", gender: "Damen", name: "Prestige For Her", notes: "blumig", prices: {"30ml": 18, "70ml": 35}, cat: "damen"},
+            {num: "023", gender: "Damen", name: "Fatale", notes: "intensiv", prices: {"30ml": 18, "70ml": 35}, cat: "damen"},
+            {num: "025", gender: "Damen", name: "Her Secret", notes: "süß", prices: {"30ml": 18, "70ml": 35}, cat: "damen"},
+            {num: "026", gender: "Damen", name: "Wild Poppy", notes: "blumig", prices: {"30ml": 18, "70ml": 35}, cat: "damen"},
+            {num: "027", gender: "Damen", name: "L'Amour", notes: "romantisch", prices: {"30ml": 18, "70ml": 35}, cat: "damen"},
+            {num: "028", gender: "Damen", name: "Etherea", notes: "leicht", prices: {"30ml": 18, "70ml": 35}, cat: "damen"},
+            {num: "029", gender: "Damen", name: "Rêve Parisien", notes: "elegant", prices: {"30ml": 18, "70ml": 35}, cat: "damen"},
+            {num: "039", gender: "Damen", name: "Darling", notes: "süß", prices: {"30ml": 18, "70ml": 35}, cat: "damen"},
+            {num: "040", gender: "Damen", name: "Magnetic", notes: "intensiv", prices: {"30ml": 18, "70ml": 35}, cat: "damen"},
+            {num: "042", gender: "Damen", name: "Bonheur", notes: "blumig", prices: {"30ml": 18, "70ml": 35}, cat: "damen"},
+            {num: "049", gender: "Damen", name: "Pearl Bloom", notes: "blumig", prices: {"30ml": 18, "70ml": 35}, cat: "damen"},
+            {num: "051", gender: "Damen", name: "Miss Bijou", notes: "süß", prices: {"30ml": 18, "70ml": 35}, cat: "damen"},
+            {num: "053", gender: "Damen", name: "Vanité", notes: "pudrig, blumig, elegant", prices: {"30ml": 18, "70ml": 35}, cat: "damen"},
+            {num: "055", gender: "Damen", name: "Black Addiction", notes: "orientalisch", prices: {"30ml": 18, "70ml": 35}, cat: "damen"},
+            {num: "057", gender: "Damen", name: "Pure Purple", notes: "blumig", prices: {"30ml": 18, "70ml": 35}, cat: "damen"},
+            {num: "064", gender: "Damen", name: "Talisman", notes: "mystisch", prices: {"30ml": 18, "70ml": 35}, cat: "damen"},
+            {num: "067", gender: "Damen", name: "Victoria", notes: "elegant", prices: {"30ml": 18, "70ml": 35}, cat: "damen"},
+            {num: "070", gender: "Damen", name: "Pure Ego For Her", notes: "modern", prices: {"30ml": 18, "70ml": 35}, cat: "damen"},
+            {num: "071", gender: "Damen", name: "Sublime", notes: "frisch", prices: {"30ml": 18, "70ml": 35}, cat: "damen"},
+            {num: "076", gender: "Damen", name: "Deep Blue For Her", notes: "frisch", prices: {"30ml": 18, "70ml": 35}, cat: "damen"},
+            {num: "080", gender: "Damen", name: "Absolutely", notes: "intensiv", prices: {"30ml": 18, "70ml": 35}, cat: "damen"},
+            {num: "081", gender: "Damen", name: "Allure", notes: "elegant", prices: {"30ml": 18, "70ml": 35}, cat: "damen"},
+            {num: "082", gender: "Damen", name: "Jeunesse", notes: "frisch", prices: {"30ml": 18, "70ml": 35}, cat: "damen"},
+            {num: "085", gender: "Damen", name: "Serendipity", notes: "leicht", prices: {"30ml": 18, "70ml": 35}, cat: "damen"},
+            {num: "089", gender: "Damen", name: "Ville Lumiere", notes: "romantisch", prices: {"30ml": 18, "70ml": 35}, cat: "damen"},
+            {num: "090", gender: "Damen", name: "Femme Fatale", notes: "süß", prices: {"30ml": 18, "70ml": 35}, cat: "damen"},
+            {num: "093", gender: "Damen", name: "Glory", notes: "luxuriös", prices: {"30ml": 18, "70ml": 35}, cat: "damen"},
+            {num: "096", gender: "Damen", name: "The Muse", notes: "blumig", prices: {"30ml": 18, "70ml": 35}, cat: "damen"},
+            {num: "097", gender: "Damen", name: "Vita", notes: "frisch", prices: {"30ml": 18, "70ml": 35}, cat: "damen"},
+            {num: "098", gender: "Damen", name: "Euphoria", notes: "süß", prices: {"30ml": 18, "70ml": 35}, cat: "damen"},
+            {num: "115", gender: "Damen", name: "Icon", notes: "modern", prices: {"30ml": 18, "70ml": 35}, cat: "damen"},
+            {num: "116", gender: "Damen", name: "Declare", notes: "elegant", prices: {"30ml": 18, "70ml": 35}, cat: "damen"},
+            {num: "119", gender: "Damen", name: "Dark Affair", notes: "dunkel", prices: {"30ml": 18, "70ml": 35}, cat: "damen"},
+            {num: "120", gender: "Damen", name: "Haute Couture", notes: "luxuriös", prices: {"30ml": 18, "70ml": 35}, cat: "damen"},
+            {num: "121", gender: "Damen", name: "Secret Desire", notes: "süß", prices: {"30ml": 18, "70ml": 35}, cat: "damen"},
+            {num: "122", gender: "Damen", name: "Volare", notes: "romantisch", prices: {"30ml": 18, "70ml": 35}, cat: "damen"},
+            {num: "131", gender: "Damen", name: "Chica Mala", notes: "süß", prices: {"30ml": 18, "70ml": 35}, cat: "damen"},
+            {num: "132", gender: "Damen", name: "My Rules", notes: "modern", prices: {"30ml": 18, "70ml": 35}, cat: "damen"},
+            {num: "133", gender: "Damen", name: "Enigma", notes: "mystisch, orientalisch, süß", prices: {"30ml": 18, "70ml": 35}, cat: "damen"},
+            {num: "145", gender: "Damen", name: "Forever Yours", notes: "romantisch", prices: {"30ml": 18, "70ml": 35}, cat: "damen"},
+            {num: "148", gender: "Damen", name: "Divine Aura", notes: "blumig", prices: {"30ml": 18, "70ml": 35}, cat: "damen"},
+            {num: "151", gender: "Damen", name: "To The Edge", notes: "intensiv", prices: {"30ml": 18, "70ml": 35}, cat: "damen"},
+            {num: "153", gender: "Damen", name: "Rose Dust", notes: "blumig", prices: {"30ml": 18, "70ml": 35}, cat: "damen"},
+            {num: "154", gender: "Damen", name: "Liaison Rose", notes: "blumig", prices: {"30ml": 18, "70ml": 35}, cat: "damen"},
+            {num: "156", gender: "Damen", name: "Unbending Woman", notes: "stark", prices: {"30ml": 18, "70ml": 35}, cat: "damen"},
+            {num: "158", gender: "Damen", name: "Wild Bloom", notes: "blumig", prices: {"30ml": 18, "70ml": 35}, cat: "damen"},
+            {num: "159", gender: "Damen", name: "British Charm", notes: "klassisch", prices: {"30ml": 18, "70ml": 35}, cat: "damen"},
+            {num: "161", gender: "Damen", name: "Eternal Love", notes: "romantisch", prices: {"30ml": 18, "70ml": 35}, cat: "damen"},
+            {num: "001", gender: "Herren", name: "Prestige For Him", notes: "holzig, elegant", prices: {"30ml": 18, "70ml": 35}, cat: "herren"},
+            {num: "002", gender: "Herren", name: "Deep Blue For Him", notes: "frisch, aquatisch", prices: {"30ml": 18, "70ml": 35}, cat: "herren"},
+            {num: "003", gender: "Herren", name: "Fireborn", notes: "würzig, kraftvoll", prices: {"30ml": 18, "70ml": 35}, cat: "herren"},
+            {num: "004", gender: "Herren", name: "Pure Ego For Him", notes: "aromatisch, modern", prices: {"30ml": 18, "70ml": 35}, cat: "herren"},
+            {num: "012", gender: "Herren", name: "Revenant", notes: "frisch, maskulin", prices: {"30ml": 18, "70ml": 35}, cat: "herren"},
+            {num: "015", gender: "Herren", name: "Urbe", notes: "holzig, urban", prices: {"30ml": 18, "70ml": 35}, cat: "herren"},
+            {num: "016", gender: "Herren", name: "Sailor", notes: "frisch, maritim", prices: {"30ml": 18, "70ml": 35}, cat: "herren"},
+            {num: "018", gender: "Herren", name: "Revelation", notes: "aromatisch, intensiv", prices: {"30ml": 18, "70ml": 35}, cat: "herren"},
+            {num: "020", gender: "Herren", name: "Obscuro", notes: "dunkel, orientalisch", prices: {"30ml": 18, "70ml": 35}, cat: "herren"},
+            {num: "021", gender: "Herren", name: "Aqua Soul For Him", notes: "aquatisch, frisch", prices: {"30ml": 18, "70ml": 35}, cat: "herren"},
+            {num: "022", gender: "Herren", name: "Elemental", notes: "holzig, elegant", prices: {"30ml": 18, "70ml": 35}, cat: "herren"},
+            {num: "030", gender: "Herren", name: "Maverick", notes: "würzig, markant", prices: {"30ml": 18, "70ml": 35}, cat: "herren"},
+            {num: "031", gender: "Herren", name: "Real Man", notes: "aromatisch, maskulin", prices: {"30ml": 18, "70ml": 35}, cat: "herren"},
+            {num: "032", gender: "Herren", name: "Explosive", notes: "intensiv, würzig", prices: {"30ml": 18, "70ml": 35}, cat: "herren"},
+            {num: "033", gender: "Herren", name: "Nightfall", notes: "dunkel, elegant", prices: {"30ml": 18, "70ml": 35}, cat: "herren"},
+            {num: "037", gender: "Herren", name: "Gentleman", notes: "klassisch, holzig", prices: {"30ml": 18, "70ml": 35}, cat: "herren"},
+            {num: "038", gender: "Herren", name: "Abyss", notes: "aquatisch, tief", prices: {"30ml": 18, "70ml": 35}, cat: "herren"},
+            {num: "048", gender: "Herren", name: "Sublime For Him", notes: "frisch, elegant", prices: {"30ml": 18, "70ml": 35}, cat: "herren"},
+            {num: "052", gender: "Herren", name: "Arabian Mirage", notes: "orientalisch, warm", prices: {"30ml": 18, "70ml": 35}, cat: "herren"},
+            {num: "060", gender: "Herren", name: "Majesty", notes: "luxuriös, holzig", prices: {"30ml": 18, "70ml": 35}, cat: "herren"},
+            {num: "061", gender: "Herren", name: "Triumph", notes: "frisch, selbstbewusst", prices: {"30ml": 18, "70ml": 35}, cat: "herren"},
+            {num: "062", gender: "Herren", name: "Extreme", notes: "würzig, intensiv", prices: {"30ml": 18, "70ml": 35}, cat: "herren"},
+            {num: "066", gender: "Herren", name: "Rock Soul", notes: "holzig, markant", prices: {"30ml": 18, "70ml": 35}, cat: "herren"},
+            {num: "068", gender: "Herren", name: "Glory For Him", notes: "aromatisch, frisch", prices: {"30ml": 18, "70ml": 35}, cat: "herren"},
+            {num: "069", gender: "Herren", name: "Seaside", notes: "maritim, frisch", prices: {"30ml": 18, "70ml": 35}, cat: "herren"},
+            {num: "078", gender: "Herren", name: "Extreme Purple", notes: "würzig, modern", prices: {"30ml": 18, "70ml": 35}, cat: "herren"},
+            {num: "079", gender: "Herren", name: "So True", notes: "frisch, aromatisch", prices: {"30ml": 18, "70ml": 35}, cat: "herren"},
+            {num: "084", gender: "Herren", name: "Indigo", notes: "elegant, frisch", prices: {"30ml": 18, "70ml": 35}, cat: "herren"},
+            {num: "086", gender: "Herren", name: "Titan", notes: "kraftvoll, holzig", prices: {"30ml": 18, "70ml": 35}, cat: "herren"},
+            {num: "087", gender: "Herren", name: "Wildman", notes: "maskulin, aromatisch", prices: {"30ml": 18, "70ml": 35}, cat: "herren"},
+            {num: "088", gender: "Herren", name: "Midnight Man", notes: "orientalisch, dunkel", prices: {"30ml": 18, "70ml": 35}, cat: "herren"},
+            {num: "091", gender: "Herren", name: "Bond", notes: "würzig, elegant", prices: {"30ml": 18, "70ml": 35}, cat: "herren"},
+            {num: "094", gender: "Herren", name: "Revenant Intense", notes: "holzig, orientalisch, intensiv", prices: {"30ml": 18, "70ml": 35}, cat: "herren"},
+            {num: "108", gender: "Herren", name: "Emerald Meadow", notes: "grün, frisch", prices: {"30ml": 18, "70ml": 35}, cat: "herren"},
+            {num: "113", gender: "Herren", name: "Your Journey", notes: "modern, elegant", prices: {"30ml": 18, "70ml": 35}, cat: "herren"},
+            {num: "136", gender: "Herren", name: "Modern Man", notes: "modern, holzig", prices: {"30ml": 18, "70ml": 35}, cat: "herren"},
+            {num: "140", gender: "Herren", name: "Cupid", notes: "süß, würzig, modern", prices: {"30ml": 18, "70ml": 35}, cat: "herren"},
+            {num: "147", gender: "Herren", name: "Dark Nectar", notes: "orientalisch, intensiv", prices: {"30ml": 18, "70ml": 35}, cat: "herren"},
+            {num: "150", gender: "Herren", name: "Unbending Man", notes: "elegant, aromatisch", prices: {"30ml": 18, "70ml": 35}, cat: "herren"},
+            {num: "152", gender: "Herren", name: "To The Edge For Him", notes: "dynamisch, frisch", prices: {"30ml": 18, "70ml": 35}, cat: "herren"},
+            {num: "157", gender: "Herren", name: "Aftertouch", notes: "warm, modern", prices: {"30ml": 18, "70ml": 35}, cat: "herren"},
+            {num: "160", gender: "Herren", name: "British Charm For Him", notes: "klassisch, elegant", prices: {"30ml": 18, "70ml": 35}, cat: "herren"},
+            {num: "162", gender: "Herren", name: "Eternal Love For Him", notes: "sinnlich, warm", prices: {"30ml": 18, "70ml": 35}, cat: "herren"},
+            {num: "164", gender: "Herren", name: "Unfold", notes: "holzig, modern", prices: {"30ml": 18, "70ml": 35}, cat: "herren"},
+            {num: "044", gender: "Unisex", name: "Frozen Crest", notes: "frisch, clean", prices: {"30ml": 18, "70ml": 35}, cat: "unisex"},
+            {num: "054", gender: "Unisex", name: "Night Flower", notes: "warm, orientalisch", prices: {"30ml": 18, "70ml": 35}, cat: "unisex"},
+            {num: "072", gender: "Unisex", name: "Earth Memory", notes: "holzig, tief", prices: {"30ml": 18, "70ml": 35}, cat: "unisex"},
+            {num: "073", gender: "Unisex", name: "The Summit", notes: "frisch, zitrisch", prices: {"30ml": 18, "70ml": 35}, cat: "unisex"},
+            {num: "099", gender: "Unisex", name: "Orange Sun", notes: "zitrisch, sonnig", prices: {"30ml": 18, "70ml": 35}, cat: "unisex"},
+            {num: "100", gender: "Unisex", name: "Mystic Woods", notes: "holzig, elegant", prices: {"30ml": 18, "70ml": 35}, cat: "unisex"},
+            {num: "105", gender: "Unisex", name: "Expresso", notes: "kaffee, gourmand", prices: {"30ml": 18, "70ml": 35}, cat: "unisex"},
+            {num: "110", gender: "Unisex", name: "Mystic Spell", notes: "würzig, intensiv", prices: {"30ml": 18, "70ml": 35}, cat: "unisex"},
+            {num: "111", gender: "Unisex", name: "Ruby Love", notes: "süß, gourmand, sinnlich", prices: {"30ml": 18, "70ml": 35}, cat: "unisex"},
+            {num: "114", gender: "Unisex", name: "Desert Whisper", notes: "warm, orientalisch, weich", prices: {"30ml": 18, "70ml": 35}, cat: "unisex"},
+            {num: "135", gender: "Unisex", name: "Mystic Forest", notes: "grün, holzig", prices: {"30ml": 18, "70ml": 35}, cat: "unisex"},
+            {num: "142", gender: "Unisex", name: "Dark Eclipse", notes: "dunkel, mystisch", prices: {"30ml": 18, "70ml": 35}, cat: "unisex"},
+            {num: "155", gender: "Unisex", name: "True Self", notes: "ausgewogen, modern", prices: {"30ml": 18, "70ml": 35}, cat: "unisex"},
+            {num: "074", gender: "Luxury", name: "Essence Noire", notes: "orientalisch, luxuriös", prices: {"50ml": 52}, cat: "luxury"},
+            {num: "075", gender: "Luxury", name: "Xcellence", notes: "elegant, intensiv", prices: {"50ml": 52}, cat: "luxury"},
+            {num: "101", gender: "Luxury", name: "Soft Caress", notes: "weich, pudrig", prices: {"50ml": 52}, cat: "luxury"},
+            {num: "102", gender: "Luxury", name: "Soft Rays", notes: "strahlend, elegant", prices: {"50ml": 52}, cat: "luxury"},
+            {num: "106", gender: "Luxury", name: "Rebel Icon", notes: "modern, markant", prices: {"50ml": 52}, cat: "luxury"},
+            {num: "109", gender: "Luxury", name: "Pure Gold Intense", notes: "intensiv, golden", prices: {"50ml": 52}, cat: "luxury"},
+            {num: "111", gender: "Luxury", name: "Ruby Love", notes: "süß, gourmand, sinnlich", prices: {"50ml": 52}, cat: "luxury"},
+            {num: "112", gender: "Luxury", name: "Riviera", notes: "frisch, mediterran", prices: {"50ml": 52}, cat: "luxury"},
+            {num: "117", gender: "Luxury", name: "Velvet Smoke", notes: "rauchig, elegant", prices: {"50ml": 52}, cat: "luxury"},
+            {num: "118", gender: "Luxury", name: "Scarlet Fire", notes: "würzig, orientalisch, intensiv", prices: {"50ml": 52}, cat: "luxury"},
+            {num: "123", gender: "Luxury", name: "Sweet Rebel", notes: "süß, modern", prices: {"50ml": 52}, cat: "luxury"},
+            {num: "124", gender: "Luxury", name: "Everlasting", notes: "zeitlos, elegant", prices: {"50ml": 52}, cat: "luxury"},
+            {num: "125", gender: "Luxury", name: "Mediterraneo", notes: "frisch, mediterran", prices: {"50ml": 52}, cat: "luxury"},
+            {num: "126", gender: "Luxury", name: "Lumière Dorée", notes: "golden, elegant", prices: {"50ml": 52}, cat: "luxury"},
+            {num: "127", gender: "Luxury", name: "Agar Forest", notes: "oud, holzig", prices: {"50ml": 52}, cat: "luxury"},
+            {num: "128", gender: "Luxury", name: "Sugar Poison", notes: "süß, intensiv", prices: {"50ml": 52}, cat: "luxury"},
+            {num: "129", gender: "Luxury", name: "Chlorophyll", notes: "grün, frisch, natürlich", prices: {"50ml": 52}, cat: "luxury"},
+            {num: "130", gender: "Luxury", name: "Oceanic Pulse", notes: "aquatisch, frisch", prices: {"50ml": 65}, cat: "luxury"},
+            {num: "134", gender: "Luxury", name: "Orange Nectar", notes: "zitrisch, fruchtig", prices: {"50ml": 52}, cat: "luxury"},
+            {num: "137", gender: "Luxury", name: "Sicilian Garden", notes: "frisch, mediterran", prices: {"50ml": 52}, cat: "luxury"},
+            {num: "138", gender: "Luxury", name: "Woodland", notes: "holzig, grün", prices: {"50ml": 52}, cat: "luxury"},
+            {num: "139", gender: "Luxury", name: "Sahara Blush", notes: "warm, orientalisch", prices: {"50ml": 65}, cat: "luxury"},
+            {num: "141", gender: "Luxury", name: "Sands of Time", notes: "amber, warm", prices: {"50ml": 65}, cat: "luxury"},
+            {num: "143", gender: "Luxury", name: "Sweet Dust", notes: "süß, pudrig", prices: {"50ml": 52}, cat: "luxury"},
+            {num: "144", gender: "Luxury", name: "Creamy Dream", notes: "cremig, gourmand", prices: {"50ml": 52}, cat: "luxury"},
+            {num: "146", gender: "Luxury", name: "Scarlet Flame", notes: "würzig, intensiv", prices: {"50ml": 52}, cat: "luxury"},
+            {num: "EVENT22", gender: "Event", name: "Event 22", notes: "Unisex", prices: {"50ml": 60}, cat: "event"},
+            {num: "EVENT23M", gender: "Event", name: "Event 23 Man", notes: "Herren", prices: {"50ml": 60}, cat: "event"},
+            {num: "EVENT23W", gender: "Event", name: "Event 23 Woman", notes: "Damen", prices: {"50ml": 60}, cat: "event"},
+            {num: "ASTRAL24", gender: "Event", name: "Astral 24", notes: "Woman", prices: {"50ml": 60}, cat: "event"},
+            {num: "MULTIVERSE", gender: "Event", name: "Multiverse", notes: "Woman", prices: {"50ml": 60}, cat: "event"},
+            {num: "NADIR", gender: "Event", name: "Nadir", notes: "Man", prices: {"50ml": 60}, cat: "event"},
+            {num: "IMPERATRIX", gender: "Event", name: "Imperatrix", notes: "Woman", prices: {"50ml": 60}, cat: "event"},
+            {num: "MYT-01", gender: "MYTOLOGIK", name: "Ares", notes: "Unisex", prices: {"100ml": 299}, cat: "mytologik"},
+            {num: "MYT-02", gender: "MYTOLOGIK", name: "Afrodite", notes: "Woman", prices: {"100ml": 299}, cat: "mytologik"},
+            {num: "MYT-03", gender: "MYTOLOGIK", name: "Artemide", notes: "Woman", prices: {"100ml": 299}, cat: "mytologik"},
+            {num: "MYT-04", gender: "MYTOLOGIK", name: "Medusa", notes: "Woman", prices: {"100ml": 299}, cat: "mytologik"},
+            {num: "MYT-05", gender: "MYTOLOGIK", name: "Apollo", notes: "Man", prices: {"100ml": 299}, cat: "mytologik"},
+            {num: "MYT-06", gender: "MYTOLOGIK", name: "Zeus", notes: "Man", prices: {"100ml": 299}, cat: "mytologik"},
+            {num: "MYT-07", gender: "MYTOLOGIK", name: "Ermes", notes: "Man", prices: {"100ml": 299}, cat: "mytologik"}
+        ];
+
+        const stock = {
+            "006": 1, "016": 4, "022": 2, "042": 1, "055": 1, "057": 2, "069": 1, "079": 2,
+            "111": 1, "114": 1, "118": 2, "123": 1, "124": 1, "126": 1, "129": 2, "133": 2,
+            "134": 1, "137": 1, "140": 1, "143": 2, "144": 2, "147": 2, "148": 1, "161": 3,
+            "162": 4, "NADIR": 1
+        };
+
+        const stockNames = {
+            "042": "Bonheur Supreme",
+            "079": "Modern Man",
+            "140": "Wildman",
+            "148": "To the edge for her",
+            "161": "My Rules",
+            "162": "To the edge for him"
+        };
+
+        const genderEmoji = {
+            "Damen": "&#127800;",
+            "Herren": "&#128420;",
+            "Unisex": "&#10024;",
+            "Luxury": "&#128081;",
+            "Event": "&#127881;",
+            "MYTOLOGIK": "&#127963;"
+        };
+
+        let cart = [];
+        let currentFilter = 'all';
+        let stockOnly = false;
+
+        function getPriceOptions(p) {
+            const sizes = Object.keys(p.prices);
+            if (sizes.length === 1) {
+                return `<div class="price-tag">${sizes[0]} CHF ${p.prices[sizes[0]]}.00</div>
+                        <input type="hidden" class="size-select-${p.num}" value="${sizes[0]}">`;
+            }
+            let html = `<select class="size-select size-select-${p.num}" onchange="updatePrice('${p.num}')">`;
+            sizes.forEach(s => {
+                html += `<option value="${s}">${s} – CHF ${p.prices[s]}.00</option>`;
+            });
+            html += `</select><div class="price-tag" id="price-${p.num}">${sizes[0]} CHF ${p.prices[sizes[0]]}.00</div>`;
+            return html;
+        }
+
+        function updatePrice(num) {
+            const p = perfumes.find(x => x.num === num);
+            const size = document.querySelector(`.size-select-${num}`).value;
+            document.getElementById(`price-${num}`).textContent = `${size} CHF ${p.prices[size]}.00`;
+        }
+
+        function createCard(p) {
+            const inStock = stock[p.num] !== undefined;
+            const stockClass = inStock ? 'in-stock' : '';
+            const stockBadge = inStock ? `<div class="stock-badge">${stock[p.num]}x Lager</div>` : '';
+            const priceHtml = getPriceOptions(p);
+
+            return `
+                <div class="perfume-card ${stockClass}" data-category="${p.cat}" data-stock="${inStock ? '1' : '0'}" data-search="${p.num.toLowerCase()} ${p.name.toLowerCase()} ${p.notes.toLowerCase()}">
+                    <div class="card-header">
+                        <div class="card-number">${p.num}</div>
+                        ${stockBadge}
+                        <div class="card-image">${genderEmoji[p.gender] || '&#10022;'}</div>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-gender">${p.gender}</div>
+                        <div class="card-name">${p.name}</div>
+                        <div class="card-notes">${p.notes}</div>
+                        ${priceHtml}
+                        <button class="add-cart-btn" onclick="addToCart('${p.num}')">
+                            <span>&#128722;</span> In den Warenkorb
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderAll() {
+            const cats = {
+                damen: perfumes.filter(p => p.cat === 'damen'),
+                herren: perfumes.filter(p => p.cat === 'herren'),
+                unisex: perfumes.filter(p => p.cat === 'unisex'),
+                luxury: perfumes.filter(p => p.cat === 'luxury'),
+                event: perfumes.filter(p => p.cat === 'event'),
+                mytologik: perfumes.filter(p => p.cat === 'mytologik')
+            };
+            document.getElementById('damenGrid').innerHTML = cats.damen.map(createCard).join('');
+            document.getElementById('herrenGrid').innerHTML = cats.herren.map(createCard).join('');
+            document.getElementById('unisexGrid').innerHTML = cats.unisex.map(createCard).join('');
+            document.getElementById('luxuryGrid').innerHTML = cats.luxury.map(createCard).join('');
+            document.getElementById('eventGrid').innerHTML = cats.event.map(createCard).join('');
+            document.getElementById('mytologikGrid').innerHTML = cats.mytologik.map(createCard).join('');
+        }
+
+        function addToCart(num) {
+            const p = perfumes.find(x => x.num === num);
+            const sizeSelect = document.querySelector(`.size-select-${num}`);
+            const size = sizeSelect ? sizeSelect.value : Object.keys(p.prices)[0];
+            const price = p.prices[size];
+
+            const existing = cart.find(item => item.num === num && item.size === size);
+            if (existing) {
+                existing.qty++;
+            } else {
+                cart.push({num: p.num, name: p.name, gender: p.gender, size: size, price: price, qty: 1});
+            }
+
+            updateCartUI();
+
+            const btn = event.target.closest('.add-cart-btn');
+            btn.innerHTML = '<span>&#10003;</span> Hinzugefügt!';
+            btn.classList.add('added');
+            setTimeout(() => {
+                btn.innerHTML = '<span>&#128722;</span> In den Warenkorb';
+                btn.classList.remove('added');
+            }, 1500);
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const count = cart.reduce((sum, item) => sum + item.qty, 0);
+            const countEl = document.getElementById('cartCount');
+            if (count > 0) {
+                countEl.textContent = count;
+                countEl.style.display = 'flex';
+            } else {
+                countEl.style.display = 'none';
+            }
+
+            const body = document.getElementById('cartBody');
+            const footer = document.getElementById('cartFooter');
+
+            if (cart.length === 0) {
+                body.innerHTML = `
+                    <div class="cart-empty">
+                        <div class="cart-empty-icon">&#128717;</div>
+                        <p>Dein Warenkorb ist leer</p>
+                    </div>`;
+                footer.style.display = 'none';
+            } else {
+                let html = '';
+                let total = 0;
+                cart.forEach((item, i) => {
+                    const itemTotal = item.price * item.qty;
+                    total += itemTotal;
+                    html += `
+                        <div class="cart-item">
+                            <div class="cart-item-info">
+                                <div class="cart-item-name">${item.name}</div>
+                                <div class="cart-item-details">${item.gender} | ${item.size} | ${item.qty}x</div>
+                            </div>
+                            <div class="cart-item-price">CHF ${itemTotal}.00</div>
+                            <button class="cart-item-remove" onclick="removeFromCart(${i})">&#128465;</button>
+                        </div>
+                    `;
+                });
+                body.innerHTML = html;
+                document.getElementById('cartTotal').textContent = `CHF ${total}.00`;
+                footer.style.display = 'block';
+            }
+        }
+
+        function getOrderText() {
+            let text = 'Hallo Max,\n\nIch möchte folgende Düfte bestellen:\n\n';
+            let total = 0;
+            cart.forEach(item => {
+                const itemTotal = item.price * item.qty;
+                total += itemTotal;
+                text += `• ${item.name} (${item.num}) – ${item.size} – ${item.qty}x – CHF ${itemTotal}.00\n`;
+            });
+            text += `\nGesamtsumme: CHF ${total}.00\n`;
+
+            const name = document.getElementById('deliveryName').value.trim();
+            const street = document.getElementById('deliveryStreet').value.trim();
+            const zip = document.getElementById('deliveryZip').value.trim();
+            const city = document.getElementById('deliveryCity').value.trim();
+
+            if (name || street || zip || city) {
+                text += `\nLieferadresse:\n`;
+                if (name) text += `${name}\n`;
+                if (street) text += `${street}\n`;
+                if (zip || city) text += `${zip} ${city}\n`;
+            }
+
+            text += `\nBitte kontaktiere mich für die Zahlung (Twint/Banküberweisung).\n\nLiebe Grüsse`;
+            return text;
+        }
+
+        function copyToClipboard(text) {
+            return new Promise((resolve) => {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(text).then(resolve).catch(() => {
+                        fallbackCopy(text);
+                        resolve();
+                    });
+                } else {
+                    fallbackCopy(text);
+                    resolve();
+                }
+            });
+        }
+
+        function fallbackCopy(text) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+        }
+
+        function copyContact(btn, text) {
+            copyToClipboard(text).then(() => {
+                btn.textContent = 'Kopiert!';
+                btn.classList.add('copied');
+                setTimeout(() => {
+                    btn.textContent = 'Kopieren';
+                    btn.classList.remove('copied');
+                }, 2000);
+            });
+        }
+
+        function copyFullOrder() {
+            const text = getOrderText();
+            const btn = document.getElementById('copyAllBtn');
+            copyToClipboard(text).then(() => {
+                btn.innerHTML = '<span>&#10003;</span> Bestellung kopiert!';
+                btn.classList.add('copied');
+                setTimeout(() => {
+                    btn.innerHTML = '<span>&#128203;</span> Komplette Bestellung kopieren';
+                    btn.classList.remove('copied');
+                }, 3000);
+            });
+        }
+
+        function openCartModal() {
+            document.getElementById('cartModal').classList.add('show');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeCartModal() {
+            document.getElementById('cartModal').classList.remove('show');
+            document.body.style.overflow = '';
+        }
+
+        function toggleStockFilter() {
+            stockOnly = !stockOnly;
+            const btn = document.getElementById('stockFilterBtn');
+            if (stockOnly) {
+                btn.classList.add('active');
+                btn.innerHTML = '&#128994; Nur Lagerware';
+            } else {
+                btn.classList.remove('active');
+                btn.innerHTML = '&#128308; Nur Lagerware';
+            }
+            applyFilters();
+        }
+
+        function filterCategory(cat) {
+            currentFilter = cat;
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            applyFilters();
+        }
+
+        function applyFilters() {
+            const sections = ['damenSection','herrenSection','unisexSection','luxurySection','eventSection','mytologikSection'];
+
+            if (currentFilter === 'all') {
+                sections.forEach(s => document.getElementById(s).style.display = 'block');
+            } else {
+                sections.forEach(s => {
+                    const sectionCat = s.replace('Section','');
+                    document.getElementById(s).style.display = sectionCat === currentFilter ? 'block' : 'none';
+                });
+            }
+
+            document.querySelectorAll('.perfume-card').forEach(card => {
+                const cat = card.dataset.category;
+                const inStock = card.dataset.stock === '1';
+                const matchesCat = currentFilter === 'all' || cat === currentFilter;
+                const matchesStock = !stockOnly || inStock;
+
+                if (matchesCat && matchesStock) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            searchPerfumes();
+        }
+
+        function searchPerfumes() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const cards = document.querySelectorAll('.perfume-card');
+            let visible = 0;
+
+            cards.forEach(card => {
+                if (card.style.display === 'none') return;
+                const searchData = card.dataset.search;
+                const matchesSearch = !query || searchData.includes(query);
+
+                if (matchesSearch) {
+                    card.style.display = 'block';
+                    visible++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            document.getElementById('noResults').style.display = visible === 0 ? 'block' : 'none';
+        }
+
+        function openPrintModal() {
+            const modal = document.getElementById('printModal');
+            const content = document.getElementById('printContent');
+
+            let html = `
+                <h2 style="font-family:'Playfair Display',serif; text-align:center; margin-bottom:5px; color:#1a1a1a;">Sinnesfreuden Schweiz – Parfum Liste</h2>
+                <div style="text-align:center; color:#666; font-size:0.85rem; margin-bottom:20px;">Max Pfister | Im Feld 21, 8424 Embrach | +41 76 336 87 51 | selleriesal@gmail.com</div>
+                <table style="width:100%; border-collapse:collapse; font-size:0.85rem;">
+                    <thead>
+                        <tr style="background:#f5f5f5;">
+                            <th style="padding:10px 8px; text-align:left; font-weight:600; border-bottom:2px solid #c9a96e;">Nr.</th>
+                            <th style="padding:10px 8px; text-align:left; font-weight:600; border-bottom:2px solid #c9a96e;">Kategorie</th>
+                            <th style="padding:10px 8px; text-align:left; font-weight:600; border-bottom:2px solid #c9a96e;">Name</th>
+                            <th style="padding:10px 8px; text-align:left; font-weight:600; border-bottom:2px solid #c9a96e;">Noten</th>
+                            <th style="padding:10px 8px; text-align:left; font-weight:600; border-bottom:2px solid #c9a96e;">Preise</th>
+                            <th style="padding:10px 8px; text-align:left; font-weight:600; border-bottom:2px solid #c9a96e;">Lager</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+
+            const catNames = {damen: 'Damen', herren: 'Herren', unisex: 'Unisex', luxury: 'Luxury', event: 'Event', mytologik: 'MYTOLOGIK'};
+            const categories = ['damen', 'herren', 'unisex', 'luxury', 'event', 'mytologik'];
+
+            categories.forEach(cat => {
+                const items = perfumes.filter(p => p.cat === cat);
+                items.forEach(p => {
+                    const priceStr = Object.entries(p.prices).map(([k,v]) => `${k} CHF ${v}`).join(' | ');
+                    const stockText = stock[p.num] ? `${stock[p.num]}x` : '-';
+                    html += `<tr style="border-bottom:1px solid #eee;">
+                        <td style="padding:8px;">${p.num}</td>
+                        <td style="padding:8px;">${catNames[cat]}</td>
+                        <td style="padding:8px;"><strong>${p.name}</strong></td>
+                        <td style="padding:8px;">${p.notes}</td>
+                        <td style="padding:8px;">${priceStr}</td>
+                        <td style="padding:8px; color:${stock[p.num] ? '#2ecc71' : '#999'}; font-weight:${stock[p.num] ? '600' : '400'};">${stockText}</td>
+                    </tr>`;
+                });
+            });
+
+            html += `</tbody></table>
+                <div style="margin-top:20px; padding-top:15px; border-top:1px solid #ddd; text-align:center; font-size:0.8rem; color:#666;">
+                    Alle Parfums sind inspiriert von bekannten Originaldüften.<br>
+                    Zahlung per Twint oder Banküberweisung. Lagerware: 3-4 Tage | Vorbestellungen: ca. 15 Arbeitstage.
+                </div>
+                <button onclick="window.print()" style="display:block; width:100%; padding:12px; margin-top:15px; background:#c9a96e; color:#1a1a1a; border:none; border-radius:10px; font-size:0.9rem; font-weight:600; cursor:pointer;">&#128424; Jetzt drucken</button>
+            `;
+
+            content.innerHTML = html;
+            modal.classList.add('show');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closePrintModal() {
+            document.getElementById('printModal').classList.remove('show');
+            document.body.style.overflow = '';
+        }
+
+        document.getElementById('cartModal').addEventListener('click', function(e) {
+            if (e.target === this) closeCartModal();
+        });
+        document.getElementById('printModal').addEventListener('click', function(e) {
+            if (e.target === this) closePrintModal();
+        });
+
+        renderAll();
+    </script>
+</body>
+</html>
